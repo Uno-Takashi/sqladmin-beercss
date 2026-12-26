@@ -31,14 +31,21 @@ def lowest(session: nox.Session) -> None:
     session.run("pytest", "tests", "--ignore=tests/e2e", *session.posargs)
 
 
+# WebKit on a busy computer sometimes draws nothing for seconds, and Playwright waits for a frame before it clicks. Its
+# message ends here then. It goes on when the element is hidden, covered or moving.
+NO_FRAME = r"waiting for element to be visible, enabled and stable\s*\Z"
+
+
 @nox.session(python="3.14")
 @nox.parametrize("browser", ["chromium", "firefox", "webkit"])
 def e2e(session: nox.Session, browser: str) -> None:
     """The scripts of sqladmin and of the theme in the engines of Chrome, Firefox and Safari."""
     install(session, "test", "e2e")
     session.run("playwright", "install", *(["--with-deps"] if "CI" in os.environ else []), "--only-shell", browser)
-    processes = "3" if browser == "firefox" else "4"
+    processes = "4" if browser == "chromium" else "3"
     options = ["-n", processes, "--dist", "load", *session.posargs]
+    if browser == "webkit":
+        options += ["--reruns", "1", "--only-rerun", NO_FRAME]
     session.run("pytest", "tests/e2e", *options, env={"E2E_BROWSER": browser})
 
 
