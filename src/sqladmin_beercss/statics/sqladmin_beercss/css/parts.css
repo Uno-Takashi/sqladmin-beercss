@@ -125,14 +125,18 @@
     align-items: center;
     background-color: var(--surface-container-high);
     border-radius: 1.375rem;
+    /* Forced colours show this line, and neither background nor shadow. */
+    outline: 1px solid transparent;
 
     &:focus-within {
+      outline-width: 2px;
       box-shadow: inset 0 0 0 2px var(--primary);
     }
     > #search-input {
       padding-inline: 1.25rem 0;
       background: none;
       border: 0;
+      outline: none;
       box-shadow: none;
     }
     > .btn {

@@ -12,6 +12,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
   follow a choice in another window
 - The menu only remembers the categories that somebody opened, not the one of the open page
 - On a phone, the menu takes the focus when it opens, and it closes by a click on a link
+- A page on paper is as wide as the paper: the menu had left an empty margin. A dark page is printed in the light colours
+- With the contrast themes of Windows, switches, small arrows, the search field and the focus of a field can be seen
 
 ## 0.1.0 (2026-12-26)
 
