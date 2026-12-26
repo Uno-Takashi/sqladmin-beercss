@@ -24,6 +24,8 @@ from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlsplit
 HERE = Path(__file__).resolve().parent
 SERVER = "http://testserver"
 START = "/admin/"
+# sqladmin's own first page is empty.
+ENTRANCE = "/admin/book/list"
 LOGIN = "/admin/login"
 STATICS = "/admin/statics/"
 MISSING = "#static-preview"
@@ -41,10 +43,10 @@ INDEX = """<!DOCTYPE html>
   const languages = LANGUAGES;
   const known = (tag) => languages.find((code) => code === tag.split('-')[0]);
   const found = navigator.languages.map((tag) => known(tag.toLowerCase())).find(Boolean) ?? languages[0];
-  location.replace(`${found}/START`);
+  location.replace(`${found}/ENTRANCE`);
 </script>
-<noscript><meta http-equiv="refresh" content="0; url=FIRST/START"></noscript>
-<a href="FIRST/START">Preview</a>
+<noscript><meta http-equiv="refresh" content="0; url=FIRST/ENTRANCE"></noscript>
+<a href="FIRST/ENTRANCE">Preview</a>
 """
 
 
@@ -82,7 +84,7 @@ class Builder:
 
     def write_index(self) -> None:
         index = INDEX.replace("LANGUAGES", json.dumps(self.languages))
-        index = index.replace("FIRST", self.languages[0]).replace("START", file_of(START))
+        index = index.replace("FIRST", self.languages[0]).replace("ENTRANCE", file_of(ENTRANCE))
         (self.out / "index.html").write_text(index, encoding="utf-8")
 
     def build_language(self, language: str) -> int:

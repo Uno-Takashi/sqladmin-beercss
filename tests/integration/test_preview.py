@@ -14,7 +14,7 @@ def test_pages(preview):
         html = (preview / language / "admin/book/create/index.html").read_text(encoding="utf-8")
         assert f'data-lang="{language}"' in html
         assert title in html
-    assert "url=en/admin/index.html" in (preview / "index.html").read_text(encoding="utf-8")
+    assert "url=en/admin/book/list/index.html" in (preview / "index.html").read_text(encoding="utf-8")
 
 
 def test_every_address_leads_to_a_file(preview):
