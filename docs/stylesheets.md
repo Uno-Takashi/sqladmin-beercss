@@ -26,8 +26,8 @@ sqladmin has no interface for themes. `BeerCssTheme.install` changes three thing
 |---|---|---|
 | `vendor/beercss.min.css` | Beer CSS, with a reset that leaves ordinary HTML alone | `beercss.*` |
 | `tokens.css` | Beer CSS's tokens under the names of Tabler; buttons and fields as the browser draws them | `theme` |
-| `tabler-compat.css` | Class names of Tabler and Bootstrap | `compat` |
-| `sqladmin-compat.css` | More of them, which only sqladmin uses | `compat` |
+| `tabler-compat.css` | Class names of Tabler and Bootstrap | `compat`, `compat-utilities` |
+| `sqladmin-compat.css` | More of them, which only sqladmin uses | `compat`, `compat-utilities` |
 | `shell.css` | The top bar, the drawer, the login and the error page | `admin` |
 | `parts.css` | Buttons, cards, tables, menus, dialogs, messages in Material Design | `admin` |
 | `fields.css` | Outlined text fields, checkboxes, switches | `admin` |
@@ -36,8 +36,8 @@ sqladmin has no interface for themes. `BeerCssTheme.install` changes three thing
 | `sqladmin-widgets.css` | sqladmin's `main.css`, CKEditor 5, TinyMCE 6, Quill, Summernote | none |
 | `widgets.css` | What Material Design changes in them | none |
 
-From weak to strong the layers are `beercss`, `theme`, `compat`, `admin`. The stylesheets of the widgets are in no layer,
-so the rules for them are in none either and come last. In a form they are linked once more, after the stylesheets that
+From weak to strong the layers are `beercss`, `theme`, `compat`, `compat-utilities`, `admin`. The stylesheets of the widgets
+are in no layer, so the rules for them are in none either and come last. In a form they are linked once more, after the stylesheets that
 an editor brings along.
 
 The colours of the options are a `<style>` in the page, after these files. Without options there is none.
