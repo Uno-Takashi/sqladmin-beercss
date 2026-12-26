@@ -1,0 +1,90 @@
+{# The frame of every page. Pages without a menu (login, errors) leave the block `sidebar` empty. #}
+{% extends "sqladmin/base.html" %}
+{% from "sqladmin_beercss/_menu.html" import display_menu %}
+{% block body %}
+<a class="skip-link" href="#content">{{ theme_text("Skip to main content") }}</a>
+<div class="page">
+  {% block navbar %}
+  <header class="top-bar d-print-none">
+    <button type="button" class="btn btn-ghost btn-icon" data-sidebar-toggle aria-controls="sidebar" aria-expanded="true"
+      aria-label="{{ theme_text('Toggle navigation') }}">
+      <i class="symbol symbol-menu" aria-hidden="true"></i>
+    </button>
+    <a class="brand" href="{{ url_for('admin:index') }}">
+      {% block brand %}
+      {% if admin.logo_url %}
+      <img src="{{ admin.logo_url }}" width="{{ admin.logo_width }}" height="{{ admin.logo_height }}"
+        class="brand-logo" alt="{{ admin.title }}">
+      {% else %}
+      {{ admin.title }}
+      {% endif %}
+      {% endblock %}
+    </a>
+    <div class="header-tools">
+      {% block navbar_extra %}{% endblock %}
+      {% block topbar %}
+      {% if i18n_config.language_switcher and i18n_config.language_switcher | length > 1 %}
+      <div class="dropdown">
+        <button type="button" class="btn btn-ghost" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="{{ _('Language') }}: {{ get_locale_display_name(get_locale()) }}">
+          <i class="symbol symbol-translate" aria-hidden="true"></i>
+          <span>{{ get_locale_display_name(get_locale()) }}</span>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+          {% for code in i18n_config.language_switcher %}
+          <a class="dropdown-item{% if code == get_locale() %} active{% endif %}" lang="{{ code | replace('_', '-') }}"
+            {% if code == get_locale() %}aria-current="true"{% endif %}
+            href="{{ request.url.include_query_params(lang=code) }}">{{ get_locale_display_name(code) }}</a>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% endblock %}
+      {% if theme_config.color_scheme == "auto" %}
+      <div class="dropdown">
+        <button type="button" class="btn btn-ghost btn-icon" data-bs-toggle="dropdown" aria-expanded="false"
+          aria-label="{{ theme_text('Colour scheme') }}">
+          <i class="symbol symbol-light_mode light-only" aria-hidden="true"></i>
+          <i class="symbol symbol-dark_mode dark-only" aria-hidden="true"></i>
+        </button>
+        <div class="dropdown-menu dropdown-menu-end">
+          {% for choice, icon, label in [("light", "light_mode", "Light"), ("dark", "dark_mode", "Dark"), ("auto", "computer", "System")] %}
+          <button type="button" class="dropdown-item" data-theme-choice="{{ choice }}" aria-pressed="false">
+            <i class="symbol symbol-{{ icon }}" aria-hidden="true"></i>{{ theme_text(label) }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% block logout %}
+      {% if admin.authentication_backend %}
+      <a class="btn btn-ghost" href="{{ url_for('admin:logout') }}" aria-label="{{ _('Logout') }}">
+        <i class="symbol symbol-logout" aria-hidden="true"></i><span>{{ _("Logout") }}</span>
+      </a>
+      {% endif %}
+      {% endblock %}
+    </div>
+  </header>
+  {% endblock %}
+  {% block sidebar %}
+  <aside id="sidebar" class="d-print-none">
+    <nav aria-label="{{ theme_text('Main navigation') }}" data-menu="{{ admin.base_url }}">
+      {% block sidebar_menu %}{{ display_menu(admin._menu, request) }}{% endblock %}
+    </nav>
+    {% block sidebar_footer %}{% endblock %}
+  </aside>
+  {% endblock %}
+  <main id="content" tabindex="-1">
+    {% block main %}
+    <div class="page-header">
+      {% block content_header %}{% include "sqladmin_beercss/_heading.html" %}{% endblock %}
+    </div>
+    <div class="row row-deck row-cards">
+      {% block content %}{% endblock %}
+      {% block flash %}{% include "sqladmin/flash.html" %}{% endblock %}
+      {% block secret_modal %}{% include "sqladmin/secret_modal.html" %}{% endblock %}
+    </div>
+    {% endblock %}
+  </main>
+</div>
+{% endblock %}

@@ -127,7 +127,7 @@ def test_a_static_file_of_the_project_wins(make_admin, options, project):
     (project / f"statics/{STYLESHEET}").write_text("/* own */")
     client = TestClient(BeerCssTheme().install(make_admin(**options)).app)
     assert client.get(f"/admin/statics/{STYLESHEET}").text == "/* own */"
-    assert "@layer theme" in client.get("/admin/statics/sqladmin_beercss/css/vendor/symbols.min.css").text
+    assert "@layer theme" in client.get("/admin/statics/sqladmin_beercss/css/tokens.css").text
     assert client.get("/admin/statics/js/main.js").status_code == 200
 
 
