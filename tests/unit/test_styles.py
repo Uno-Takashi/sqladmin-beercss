@@ -9,7 +9,7 @@ from class_coverage import uncovered
 import sqladmin_beercss
 
 CSS = Path(sqladmin_beercss.__file__).parent / "statics/sqladmin_beercss/css"
-SHARED = ["tabler-compat.css", "sqladmin-compat.css"]
+SHARED = ["tabler-compat.css", "widgets-compat.css", "sqladmin-compat.css", "sqladmin-widgets.css"]
 
 
 def read(name: str) -> str:
