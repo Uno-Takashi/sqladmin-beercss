@@ -22,10 +22,8 @@ languages, light and dark. Saving and running actions need a server, so they do 
 
 ## Installation
 
-**Not released yet.** Install it from this repository:
-
 ```bash
-pip install git+https://github.com/Uno-Takashi/sqladmin-beercss
+pip install sqladmin-beercss
 ```
 
 Install the theme on the admin:
