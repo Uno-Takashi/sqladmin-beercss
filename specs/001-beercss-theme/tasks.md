@@ -12,4 +12,4 @@
 - [x] T008 Browser tests with axe, in CI with Chromium, Firefox and WebKit
 - [x] T009 Static preview for GitHub Pages
 - [x] T010 README, docs/ and pictures; the check of the wheel
-- [ ] T011 Release workflow
+- [x] T011 Release workflow
