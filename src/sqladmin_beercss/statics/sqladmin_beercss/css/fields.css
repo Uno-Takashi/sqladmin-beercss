@@ -25,6 +25,11 @@
       border-color: var(--outline-variant);
     }
   }
+  /* Browsers insist on their own colours for the chosen lines, so a picture is above the one and a fill on the other. */
+  select[multiple] option:checked {
+    background: linear-gradient(var(--secondary-container) 0 0);
+    -webkit-text-fill-color: var(--on-secondary-container);
+  }
   /* sqladmin's own select fields */
   select.form-control:not([multiple]) {
     padding-inline-end: 2.25rem;
