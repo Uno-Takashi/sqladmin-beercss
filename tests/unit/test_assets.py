@@ -55,3 +55,9 @@ def test_the_notices_name_the_versions():
     notices = (ROOT / "THIRD_PARTY_NOTICES.md").read_text(encoding="utf-8")
     names = {"beercss": "Beer CSS", "@material-symbols/svg-400": "Material Symbols", "tailwindcss": "Tailwind CSS"}
     assert set(re.findall(r"^## (.+)$", notices, re.M)) == {f"{name} {packages[key]}" for key, name in names.items()}
+
+
+def test_beer_css_asks_for_whole_class_names():
+    """`[class*=blur]` is meant for `.small-blur`, but `modal-blur` and `ck-blurred` have it too."""
+    parts = re.findall(r"\[class\*=[^\]]+\]", read("css/vendor/beercss.min.css"))
+    assert set(parts) == {"[class*=fa-]"}

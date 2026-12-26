@@ -32,6 +32,18 @@ const SHARED_NAMES = /\.(badge|page|row|tooltip)(?![\w-])/g;
 // The fonts name a server that is not ours, and the shapes are pictures of 160 kB.
 const LEFT_OUT = /(?:font|shape)\.css$/;
 
+// Beer CSS asks for a part of a class name, which names like `ck-rounded-corners` and `modal-blur` have too. These are the
+// names it means.
+const ownNames = readdirSync(BEER, { recursive: true })
+  .filter((file) => file.endsWith('.css') && !LEFT_OUT.test(file))
+  .flatMap((file) => read(BEER, file).match(/\.[a-z][\w-]*/g) ?? []);
+
+function namesWith(part) {
+  const names = [...new Set(ownNames)].filter((name) => name.includes(part)).sort();
+  if (!names.length) throw new Error(`Beer CSS has no name with "${part}".`);
+  return `:is(${names.join()})`;
+}
+
 // The scheme is a class of `html`: the page has no `body` yet when the script sets it.
 function adaptSource(path) {
   if (LEFT_OUT.test(path)) return '';
@@ -39,6 +51,7 @@ function adaptSource(path) {
     .replaceAll('body.dark', ':root.dark')
     .replaceAll('body.light', ':root.light')
     .replaceAll(SHARED_NAMES, '.beer-$1')
+    .replaceAll(/\[class\*=(?!fa-)'?([\w-]+)'?\]/g, (_, part) => namesWith(part))
     .replaceAll(
       /(@import "\.\/(\w+)\/[^"]+");/g,
       (_, rule, folder) => `${rule} layer(${folder === 'settings' ? folder : 'rest'});`,
