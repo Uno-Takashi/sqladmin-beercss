@@ -1,61 +1,65 @@
-// The parts of the shell that Tabler's script does not know: drawer, colour scheme, password field.
+// The parts of the shell that Tabler's script does not know: sidebar, menu, colour scheme, password field.
 (() => {
   const root = document.documentElement;
-  const drawer = document.getElementById('sidebar');
-  const toggle = document.querySelector('[data-sidebar-toggle]');
-  const phone = matchMedia('(width <= 768px)');
 
-  // On a wide window the drawer stands beside the page and can be closed. On a phone it opens over the page.
-  if (drawer && toggle) {
-    const isOpen = () => (phone.matches ? 'drawer' in root.dataset : root.dataset.sidebar !== 'closed');
+  const store = (key, value) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Then the state lasts until the next page.
+    }
+  };
+  // Now, and when the browser goes back to a page that it has kept
+  const onShow = (action) => {
+    action();
+    addEventListener('pageshow', (event) => event.persisted && action());
+  };
+
+  // On a wide window the sidebar stands beside the page and can be closed. On a phone it opens over the page.
+  const setUpSidebar = (toggle, sidebar) => {
+    const narrow = matchMedia('(width <= 768px)');
+    const isOpen = () => (narrow.matches ? 'drawer' in root.dataset : root.dataset.sidebar !== 'closed');
     const update = () => {
       toggle.setAttribute('aria-expanded', isOpen());
-      document.getElementById('content').inert = phone.matches && isOpen();
+      document.getElementById('content').inert = narrow.matches && isOpen();
     };
-    const close = () => {
-      if (!phone.matches || !isOpen()) return;
+    const reset = () => {
       delete root.dataset.drawer;
       update();
+    };
+    const closeDrawer = () => {
+      if (!narrow.matches || !isOpen()) return;
+      reset();
       toggle.focus();
     };
-    const open = () => {
-      root.dataset.drawer = '';
-      update();
-      drawer.querySelector('a, summary, button')?.focus();
-    };
-    const keep = (state) => {
-      root.dataset.sidebar = state;
-      try {
-        localStorage.setItem('sqladmin-theme.sidebar', state);
-      } catch {
-        // Then the state lasts until the next page.
-      }
-    };
 
-    update();
+    onShow(reset);
     requestAnimationFrame(() => root.setAttribute('data-ready', ''));
-    phone.addEventListener('change', () => {
-      delete root.dataset.drawer;
-      update();
-    });
+    narrow.addEventListener('change', reset);
     toggle.addEventListener('click', () => {
-      if (phone.matches) return open();
-      keep(isOpen() ? 'closed' : 'open');
+      if (narrow.matches) {
+        root.dataset.drawer = '';
+        update();
+        sidebar.querySelector('a, summary')?.focus();
+        return;
+      }
+      root.dataset.sidebar = isOpen() ? 'closed' : 'open';
       update();
+      store('sqladmin-theme.sidebar', root.dataset.sidebar);
     });
-    document.addEventListener('click', (event) => {
-      if (!event.target.closest('#sidebar, [data-sidebar-toggle]')) close();
+    document.addEventListener('click', ({ target }) => {
+      if (target.closest('#sidebar a') || !target.closest('#sidebar, [data-sidebar-toggle]')) closeDrawer();
     });
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') close();
+      if (event.key === 'Escape') closeDrawer();
     });
-  }
+  };
 
-  // The open categories of the menu, in the place where the script of sqladmin keeps them for its own menu.
-  const menu = document.querySelector('[data-menu]');
-  if (menu) {
+  // The open categories, in the place where the script of sqladmin keeps them for its own menu
+  const setUpMenu = (menu) => {
     const key = `sqladmin:menu:${menu.dataset.menu}`;
     const categories = [...menu.querySelectorAll('[data-menu-category]')];
+    const current = categories.filter((category) => category.open);
     const remembered = () => {
       try {
         const names = JSON.parse(localStorage.getItem(key));
@@ -64,42 +68,55 @@
         return [];
       }
     };
-    const names = remembered();
+
+    onShow(() => {
+      const names = remembered();
+      for (const category of categories) {
+        category.open = current.includes(category) || names.includes(category.dataset.menuCategory);
+      }
+    });
     for (const category of categories) {
-      category.open ||= names.includes(category.dataset.menuCategory);
-      category.addEventListener('toggle', () => {
-        const others = remembered().filter((name) => name !== category.dataset.menuCategory);
-        try {
-          localStorage.setItem(key, JSON.stringify(category.open ? [...others, category.dataset.menuCategory] : others));
-        } catch {
-          // Then the state lasts until the next page.
-        }
+      const name = category.dataset.menuCategory;
+      category.querySelector('summary').addEventListener('click', () => {
+        const others = remembered().filter((other) => other !== name);
+        // The click comes before the change.
+        store(key, JSON.stringify(category.open ? others : [...others, name]));
       });
     }
-  }
+  };
 
-  const choices = document.querySelectorAll('[data-theme-choice]');
-  const mark = () => {
+  const setUpColourScheme = (choices) => {
+    const mark = () => {
+      for (const choice of choices) {
+        choice.setAttribute('aria-pressed', choice.dataset.themeChoice === root.dataset.theme);
+      }
+    };
+
+    mark();
+    new MutationObserver(mark).observe(root, { attributeFilter: ['data-theme'] });
     for (const choice of choices) {
-      choice.setAttribute('aria-pressed', choice.dataset.themeChoice === root.dataset.theme);
+      choice.addEventListener('click', () => {
+        dispatchEvent(new CustomEvent('sqladmin-theme:color-scheme', { detail: choice.dataset.themeChoice }));
+      });
     }
   };
-  for (const choice of choices) {
-    choice.addEventListener('click', () => {
-      dispatchEvent(new CustomEvent('sqladmin-theme:color-scheme', { detail: choice.dataset.themeChoice }));
-      mark();
-    });
-  }
-  mark();
 
-  for (const button of document.querySelectorAll('[data-password-toggle]')) {
+  const setUpPassword = (button) => {
     button.addEventListener('click', () => {
       const input = document.getElementById(button.getAttribute('aria-controls'));
       const show = input.type === 'password';
       input.type = show ? 'text' : 'password';
       button.setAttribute('aria-pressed', show);
     });
-  }
+  };
+
+  const toggle = document.querySelector('[data-sidebar-toggle]');
+  const sidebar = document.getElementById('sidebar');
+  const menu = document.querySelector('[data-menu]');
+  if (toggle && sidebar) setUpSidebar(toggle, sidebar);
+  if (menu) setUpMenu(menu);
+  setUpColourScheme(document.querySelectorAll('[data-theme-choice]'));
+  document.querySelectorAll('[data-password-toggle]').forEach(setUpPassword);
 })();
 
 // The text in TinyMCE is a page of its own, out of reach of the stylesheets: it gets the colours of its frame.

@@ -112,6 +112,8 @@
       :root[data-drawer] & {
         visibility: visible;
         translate: none;
+        /* Visible at once, so that it can take the focus */
+        transition-property: translate;
       }
     }
     :root[data-drawer] .page::before {
