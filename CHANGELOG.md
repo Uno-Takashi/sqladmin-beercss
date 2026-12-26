@@ -14,6 +14,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - On a phone, the menu takes the focus when it opens, and it closes by a click on a link
 - A page on paper is as wide as the paper: the menu had left an empty margin. A dark page is printed in the light colours
 - With the contrast themes of Windows, switches, small arrows, the search field and the focus of a field can be seen
+- An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
+  templates of sqladmin is a `ThemeError`
+- The page to edit a record is no longer called "New ..." when a project has a copy of `edit.html`, and an own page of a
+  `ModelView` keeps its title
 
 ## 0.1.0 (2026-12-26)
 

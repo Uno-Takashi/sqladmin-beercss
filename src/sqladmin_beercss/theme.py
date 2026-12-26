@@ -65,7 +65,7 @@ class BeerCssTheme:
         Templates and static files of the project still win over those of the theme.
 
         Raises:
-            ThemeError: `admin` has a theme already, of this design or another one.
+            ThemeError: `admin` has a theme already, or does not load the templates of sqladmin.
         """
         names = admin.templates.env.globals
         # All themes of this family use this name.
