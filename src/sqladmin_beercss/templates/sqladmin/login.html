@@ -1,0 +1,30 @@
+{% extends "sqladmin_beercss/shell.html" %}
+{% block logout %}{% endblock %}
+{% block sidebar %}{% endblock %}
+{% block main %}
+<div class="login">
+  {% if admin.logo_url %}<img src="{{ admin.logo_url }}" class="login-logo" alt="">{% endif %}
+  <form class="card" action="{{ url_for('admin:login') }}" method="POST">
+    <h1>{{ _("Login to %(title)s", title=admin.title) }}</h1>
+    {% if error %}<div class="alert alert-danger" role="alert"><i class="symbol symbol-error" aria-hidden="true"></i>{{ error }}</div>{% endif %}
+    <div class="mb-3">
+      <label class="form-label" for="username">{{ _("Username") }}</label>
+      <input type="text" id="username" name="username" class="form-control{% if error %} is-invalid{% endif %}"
+        autocomplete="username"{% if error %} aria-invalid="true"{% endif %}>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="password">{{ _("Password") }}</label>
+      <div class="password-field">
+        <input type="password" id="password" name="password" class="form-control{% if error %} is-invalid{% endif %}"
+          autocomplete="current-password"{% if error %} aria-invalid="true"{% endif %}>
+        <button type="button" class="btn btn-ghost btn-icon" data-password-toggle aria-controls="password"
+          aria-pressed="false" aria-label="{{ theme_text('Show password') }}">
+          <i class="symbol symbol-visibility" aria-hidden="true"></i>
+          <i class="symbol symbol-visibility_off" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{{ _("Login") }}</button>
+  </form>
+</div>
+{% endblock %}
