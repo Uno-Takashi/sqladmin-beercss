@@ -306,11 +306,12 @@
     }
   }
 
+  /* No very short transitions: in Safari one of them can hang, and the drawer stays hidden. */
   @media (prefers-reduced-motion: reduce) {
     *,
     ::before,
     ::after {
-      transition-duration: 0.01ms !important;
+      transition-property: none !important;
       animation-duration: 0.01ms !important;
     }
   }
