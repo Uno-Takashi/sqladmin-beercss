@@ -5,6 +5,8 @@ import re
 import pytest
 from playwright.sync_api import expect
 
+# One process, so that the preview is only built once
+pytestmark = pytest.mark.xdist_group("preview")
 MISSING = "This needs a server."
 
 
