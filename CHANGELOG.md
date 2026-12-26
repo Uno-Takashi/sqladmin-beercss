@@ -20,6 +20,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
   `ModelView` keeps its title
 - In windows of 769 to about 1100 pixels, nothing above or below a list sticks out of its card or lies under the filters
 - A screen reader says that "prev" and "next" are disabled when there is no such page
+- The menus and dialogs of TinyMCE and the dialogs of the JSON editor have the colours of the theme, so they are dark in dark
+  mode. The page behind a dialog of TinyMCE is darker, no longer white
+- The title of a dialog of the JSON editor no longer covers the first line, and its close button can be seen
 
 ## 0.1.0 (2026-12-26)
 

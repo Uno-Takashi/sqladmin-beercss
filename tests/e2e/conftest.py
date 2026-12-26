@@ -12,7 +12,7 @@ from collections.abc import Callable
 import pytest
 import uvicorn
 from app import build_app
-from playwright.sync_api import Browser, ConsoleMessage, Page, Response, expect, sync_playwright
+from playwright.sync_api import Browser, ConsoleMessage, Error, Page, Response, Route, expect, sync_playwright
 
 BROWSER = os.environ.get("E2E_BROWSER", "chromium")
 # Milliseconds. Several Firefoxes at once are slow.
@@ -57,6 +57,44 @@ def is_problem(message: ConsoleMessage) -> bool:
 
 def is_missing(answer: Response) -> bool:
     return answer.status >= 400 and answer.request.resource_type != "document"
+
+
+def load(route: Route) -> dict:
+    for _ in range(4):
+        try:
+            answer = route.fetch()
+            break
+        except Error as error:
+            failure = error
+    else:
+        raise failure
+    # The body is no longer compressed.
+    headers = {
+        name: value for name, value in answer.headers.items() if name not in ("content-encoding", "content-length")
+    }
+    return {"status": answer.status, "headers": headers, "body": answer.body()}
+
+
+@pytest.fixture(scope="session")
+def cdn_files() -> dict[str, dict]:
+    """The files of the editors, by address."""
+    return {}
+
+
+@pytest.fixture
+def cdn(watched: Page, cdn_files: dict[str, dict]):
+    """Loads each file of the editors once. Without its stylesheet an editor shows axe what it normally hides."""
+
+    def answer(route: Route) -> None:
+        url = route.request.url
+        if url not in cdn_files:
+            cdn_files[url] = load(route)
+        route.fulfill(**cdn_files[url])
+
+    watched.route(re.compile("^https://"), answer)
+    yield
+    watched.wait_for_load_state()
+    watched.unroute_all(behavior="ignoreErrors")
 
 
 @pytest.fixture
