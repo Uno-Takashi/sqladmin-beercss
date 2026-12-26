@@ -1,7 +1,18 @@
 # Changelog
 
-The versions follow [Semantic Versioning](https://semver.org/).
+The format follows [Keep a Changelog](https://keepachangelog.com/), the versions follow
+[Semantic Versioning](https://semver.org/). Only a major version changes what the
+[public interface](https://github.com/Uno-Takashi/sqladmin-beercss/blob/main/specs/001-beercss-theme/contracts/public-api.md) promises.
 
 ## Unreleased
 
 The first version.
+
+- Theme for all pages of sqladmin 0.34 in Material Design 3, on Beer CSS 5, light and dark
+- `BeerCssTheme(...).install(admin)` for one or several admins. Templates and static files of the project still win
+- Both colour schemes are computed from one accent colour. More options for the base colour, the corners, single tokens and
+  a fixed colour scheme
+- All fields, filters, dialogs and editors, and the languages of sqladmin
+- Material Symbols, also for the menu of an application
+- Python 3.10 to 3.14
+- Chrome, Firefox and Safari
