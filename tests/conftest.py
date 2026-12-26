@@ -1,6 +1,9 @@
 """A small application for the tests. The browser tests use the example."""
 
+import subprocess
+import sys
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -14,6 +17,8 @@ from starlette.requests import Request
 from starlette.testclient import TestClient
 
 from sqladmin_beercss import BeerCssTheme
+
+ROOT = Path(__file__).parents[1]
 
 
 class Base(DeclarativeBase):
@@ -77,3 +82,12 @@ def make_admin(engine) -> Callable[..., Admin]:
 def client(make_admin) -> TestClient:
     """The theme without options."""
     return TestClient(BeerCssTheme().install(make_admin()).app)
+
+
+@pytest.fixture(scope="session")
+def preview(tmp_path_factory) -> Path:
+    """The example as static pages."""
+    folder = tmp_path_factory.mktemp("preview")
+    command = [sys.executable, ROOT / "scripts/build_preview.py", folder]
+    subprocess.run([*command, "--objects", "1", "--languages", "en", "de", "ja"], check=True)
+    return folder
