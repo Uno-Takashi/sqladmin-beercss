@@ -38,6 +38,7 @@ classifiers = [
 ]
 
 [project.urls]
+Preview = "https://uno-takashi.github.io/sqladmin-beercss/"
 Documentation = "https://github.com/Uno-Takashi/sqladmin-beercss/tree/main/docs"
 Changelog = "https://github.com/Uno-Takashi/sqladmin-beercss/blob/main/CHANGELOG.md"
 Source = "https://github.com/Uno-Takashi/sqladmin-beercss"

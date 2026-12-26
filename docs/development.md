@@ -77,7 +77,7 @@ that sqladmin uses). The other stylesheets are written by hand and need no build
 hand and compile them:
 
 ```bash
-uv run pybabel compile -d src/sqladmin_beercss/translations -D theme -l de
+uv run pybabel compile -d src/sqladmin_beercss/translations -D theme
 ```
 
 A test names every text without a translation, and fails when a compiled file is out of date.

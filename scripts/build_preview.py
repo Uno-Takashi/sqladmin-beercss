@@ -171,11 +171,13 @@ class Builder:
         if FILE.match(parts.path):
             return self.relative(source, self.copy_file(parts.path))
         language = dict(parse_qsl(parts.query)).get("lang")
+        if language and language not in self.languages:
+            return MISSING
         # Signing in and out are links between pages. The script stops every other form.
         page = {"/admin/logout": LOGIN, LOGIN: START}.get(parts.path, page_of(whole))
         if page not in self.pages:
             return MISSING
-        folder = f"../{language}/" if language in self.languages else ""
+        folder = f"../{language}/" if language else ""
         return self.relative(source, f"{folder}{file_of(page)}")
 
     def copy_file(self, path: str) -> str:
