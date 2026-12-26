@@ -82,7 +82,7 @@ def refused(page: Page) -> None:
 
 def editors(page: Page) -> None:
     page.wait_for_selector(".ck-editor__editable")
-    page.wait_for_selector(".tox-tinymce")
+    page.wait_for_selector(".tox-statusbar__wordcount:has-text('words')")
     page.wait_for_selector(".ql-editor")
     page.wait_for_selector(".note-editable")
     page.wait_for_selector(".jsoneditor")
