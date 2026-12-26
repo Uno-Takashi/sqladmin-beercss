@@ -1,0 +1,20 @@
+{
+  "fa-arrow-down": "arrow_downward",
+  "fa-arrow-up": "arrow_upward",
+  "fa-calendar-days": "calendar_month",
+  "fa-check": "check",
+  "fa-chevron-left": "chevron_left",
+  "fa-chevron-right": "chevron_right",
+  "fa-copy": "content_copy",
+  "fa-download": "download",
+  "fa-eye": "visibility",
+  "fa-key": "key",
+  "fa-language": "translate",
+  "fa-pen-to-square": "edit",
+  "fa-sign-out": "logout",
+  "fa-times": "close",
+  "fa-trash": "delete",
+  "fa-triangle-exclamation": "warning",
+  "fa-users": "group",
+  "fa-xmark": "close"
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# Built by frontend/build.mjs.
+src/sqladmin_beercss/statics/sqladmin_beercss/css/vendor/*.css linguist-generated -diff
+src/sqladmin_beercss/domain/_palettes.py linguist-generated
+frontend/package-lock.json linguist-generated
+uv.lock linguist-generated
+*.woff2 binary
