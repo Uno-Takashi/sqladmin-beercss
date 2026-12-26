@@ -24,7 +24,8 @@ def test_only_tokens_of_tabler_are_read(name):
 
 
 def test_every_token_is_defined():
-    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)", read(name))}
+    """One with a value for the other case may be missing."""
+    used = {token for name in SHARED for token in re.findall(r"var\(\s*(--tblr-[\w-]+)\s*\)", read(name))}
     assert used - set(re.findall(r"(--tblr-[\w-]+)\s*:", read("tokens.css"))) == set()
 
 
@@ -36,19 +37,15 @@ def test_no_colour_is_written_down(name):
     assert colours == []
 
 
-@pytest.mark.parametrize(
-    ("name", "layer"),
-    [
-        ("tabler-compat", "compat"),
-        ("sqladmin-compat", "compat"),
-        ("shell", "admin"),
-        ("parts", "admin"),
-        ("fields", "admin"),
-    ],
-)
-def test_the_layers(name, layer):
+def test_the_order_of_the_layers():
     """The stylesheet of an application is in no layer, so it wins without `!important`."""
-    assert re.match(rf"\s*@layer {layer} {{", read(f"{name}.css"))
+    layers = re.compile(r"^@layer ([\w-]+) \{", re.M)
+    for name in ("tabler-compat.css", "sqladmin-compat.css"):
+        assert set(layers.findall(read(name))) == {"compat", "compat-utilities"}
+    for name in ("shell.css", "parts.css", "fields.css"):
+        assert layers.findall(read(name)) == ["admin"]
+    order = re.match(r"@layer ([\w.,-]+);", read("vendor/beercss.min.css"))[1].split(",")
+    assert order[-4:] == ["theme", "compat", "compat-utilities", "admin"]
 
 
 def test_a_class_name_is_in_one_of_the_two_files():

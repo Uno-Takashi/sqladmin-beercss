@@ -1,22 +1,16 @@
 # Shared files
 
-Four stylesheets know nothing of Beer CSS. They read only variables that start with `--tblr-`, and `tokens.css` is the
-only file that gives these a value.
+Four stylesheets style the markup of sqladmin without Tabler's stylesheet. They know nothing of Beer CSS: all their
+values are `--tblr-*` tokens, which `tokens.css` defines. What only Beer CSS needs is in `parts.css`, `fields.css` and `widgets.css`. Tests keep this
+up: no other variable may be read, every one that is read needs a value, no colour is written down, and each class name is
+in one of the two `compat` files.
 
-| File | From | Also in |
-|---|---|---|
-| `tabler-compat.css` | [starlette-admin-oat](https://github.com/Uno-Takashi/starlette-admin-oat) | The themes for starlette-admin |
-| `widgets-compat.css` | starlette-admin-oat | The themes for starlette-admin |
-| `sqladmin-compat.css` | [sqladmin-oat](https://github.com/Uno-Takashi/sqladmin-oat) | The other themes for sqladmin |
-| `sqladmin-widgets.css` | sqladmin-oat | The other themes for sqladmin |
+| File | The same in |
+|---|---|
+| `sqladmin-compat.css`, `sqladmin-widgets.css` | [sqladmin-oat](https://github.com/Uno-Takashi/sqladmin-oat), [sqladmin-basecoat](https://github.com/Uno-Takashi/sqladmin-basecoat), [sqladmin-beercss](https://github.com/Uno-Takashi/sqladmin-beercss) |
+| `tabler-compat.css`, `widgets-compat.css` | These three, and [starlette-admin-oat](https://github.com/Uno-Takashi/starlette-admin-oat), [starlette-admin-basecoat](https://github.com/Uno-Takashi/starlette-admin-basecoat), [starlette-admin-beercss](https://github.com/Uno-Takashi/starlette-admin-beercss) |
 
-Tests keep this up: no other variable may be read, every one that is read has a value, no colour is written down, and
-each class name is in one of the files only.
-
-## Changes to the shared files
-
-None. The files are the same as in starlette-admin-oat and sqladmin-oat on 2026-12-27. What only this design needs is in
-`parts.css`, `fields.css` and `widgets.css`.
+They have rules that only one of these needs. Whoever changes a file changes it in every repository.
 
 ## What a theme has to bring along
 
