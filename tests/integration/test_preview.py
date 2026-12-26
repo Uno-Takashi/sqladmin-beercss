@@ -25,7 +25,11 @@ def test_every_address_leads_to_a_file(preview):
         html = page.read_text(encoding="utf-8")
         assert "testserver" not in html
         for address in map(unescape, ADDRESS.findall(html)):
-            if address.startswith("../") and not (page.parent / re.split(r"[?#]", address)[0]).is_file():
+            # The script of the preview answers for the search in relations.
+            if address.startswith(("https://", "#", "data:")) or address.endswith("/ajax/lookup"):
+                continue
+            file = page.parent / re.split(r"[?#]", address)[0]
+            if address and not file.is_file():
                 broken.add(address)
     assert broken == set()
 
