@@ -14,17 +14,10 @@ def open_index(page, preview):
 
 
 @pytest.fixture
-def page(watched, preview):
+def books(watched, preview):
     open_index(watched, preview)
-    watched.wait_for_url("**/en/admin/index.html")
+    watched.wait_for_url("**/en/admin/book/list/index.html")
     return watched
-
-
-@pytest.fixture
-def books(page):
-    page.locator("#sidebar").get_by_role("link", name="Books").click()
-    page.wait_for_url("**/en/admin/book/list/index.html")
-    return page
 
 
 def test_pages_and_language(books):
@@ -39,7 +32,7 @@ def test_pages_and_language(books):
 def test_the_language_of_the_browser(watched, preview, languages, folder):
     watched.add_init_script(f"Object.defineProperty(navigator, 'languages', {{ value: {languages} }})")
     open_index(watched, preview)
-    expect(watched).to_have_url(re.compile(f"/{folder}/admin/index.html$"))
+    expect(watched).to_have_url(re.compile(f"/{folder}/admin/book/list/index.html$"))
 
 
 def test_relations_answer(books):
@@ -61,7 +54,9 @@ def test_what_needs_a_server(books):
     expect(status).to_contain_text(MISSING)
 
 
-def test_sign_out_and_in(page):
-    page.get_by_role("link", name="Logout").click()
-    page.get_by_role("button", name="Login").click()
-    expect(page).to_have_url(re.compile("/en/admin/index.html$"))
+def test_sign_out_and_in(books):
+    books.get_by_role("link", name="Logout").click()
+    books.get_by_role("button", name="Login").click()
+    expect(books).to_have_url(re.compile("/en/admin/index.html$"))
+    books.locator("#sidebar").get_by_role("link", name="Books").click()
+    expect(books).to_have_url(re.compile("/en/admin/book/list/index.html$"))
