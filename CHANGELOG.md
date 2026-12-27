@@ -23,6 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - The menus and dialogs of TinyMCE and the dialogs of the JSON editor have the colours of the theme, so they are dark in dark
   mode. The page behind a dialog of TinyMCE is darker, no longer white
 - The title of a dialog of the JSON editor no longer covers the first line, and its close button can be seen
+- The focus on the button that closes a dialog or a message can be seen
 
 ## 0.1.0 (2026-12-26)
 
