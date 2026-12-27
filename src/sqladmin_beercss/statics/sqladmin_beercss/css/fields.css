@@ -153,7 +153,8 @@
     padding: 0.5rem 0 0;
     border: 0;
   }
-  /* The buttons below a form: beside each other, the first one is the important one and "Cancel" a text button. */
+  /* The buttons below a form: beside each other, the first one is the important one and "Cancel" a text button. On a phone
+     a long text has two lines. */
   form > .row:has(> * > .btn-group) {
     row-gap: 0.5rem;
 
@@ -164,6 +165,13 @@
     }
     > :first-child > .btn {
       --_line: transparent;
+    }
+    .btn {
+      block-size: auto;
+      min-block-size: 2.5rem;
+      max-inline-size: 100%;
+      padding-block: 0.25rem;
+      white-space: normal;
     }
   }
   .btn-group > .btn:first-child {

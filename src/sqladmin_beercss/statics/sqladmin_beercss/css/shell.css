@@ -126,6 +126,9 @@
   }
 
   /* ---- Top bar ---- */
+  [data-sidebar-toggle] {
+    flex-shrink: 0;
+  }
   .brand {
     display: flex;
     align-items: center;
@@ -135,8 +138,12 @@
     font-size: 1.125rem;
     font-weight: 500;
     color: var(--on-surface);
-    text-overflow: ellipsis;
     white-space: nowrap;
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
   .brand-logo {
     max-block-size: 2.25rem;

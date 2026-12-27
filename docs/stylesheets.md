@@ -52,7 +52,7 @@ Beer CSS styles elements, not only classes: a `<button>` is a filled pill, and a
 - `frontend/build.mjs` gives `.row`, `.badge`, `.page` and `.tooltip` of Beer CSS the prefix `beer-`, because sqladmin has
   these names for something else. It also writes out selectors for parts of a name: `[class*=blur]` would reach
   `modal-blur`, and its rules are `!important`.
-- `tokens.css` gives buttons and fields the style of the browser again. From there on, the files for the class names style
-  those with a class.
+- `tokens.css` gives fields, and the buttons of dialogs, menus and widgets, the style of the browser again. From there on,
+  the files for the class names style those with a class.
 
 The label of a field moves onto its frame with `:has()`: only labels that belong to a field with a frame do.
