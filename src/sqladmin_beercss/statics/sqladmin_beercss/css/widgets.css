@@ -78,6 +78,10 @@ div.jsoneditor.jsoneditor,
     background-color: var(--secondary-container);
   }
 }
+/* The bar around the search is dark in both modes, and the fields of Material have no background. */
+div.jsoneditor.jsoneditor :is(.jsoneditor-frame, .jsoneditor-search input) {
+  background-color: var(--surface-container-low);
+}
 .flatpickr-calendar.flatpickr-calendar {
   --tblr-bg-surface: var(--surface-container-high);
 
