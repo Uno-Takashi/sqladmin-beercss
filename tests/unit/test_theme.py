@@ -91,7 +91,9 @@ def test_the_colour_of_beer_css_gives_the_scheme_of_beer_css():
         original = dict(re.findall(r"--([\w-]+): (#\w{6})", scheme))
         fixed = {name for name in original if "error" in name} | {"shadow", "scrim"}
         assert tokens.keys() == original.keys() - fixed
-        assert {name: value for name, value in tokens.items() if contrast(value, original[name]) > 1.1} == {}
+        for name, value in tokens.items():
+            pairs = zip(bytes.fromhex(value[1:]), bytes.fromhex(original[name][1:]), strict=True)
+            assert max(abs(ours - theirs) for ours, theirs in pairs) <= 8, name
 
 
 def test_accent_gives_the_whole_scheme():
@@ -130,6 +132,13 @@ def test_a_tone_has_the_same_luminance_for_every_hue(level):
         assert luminance(channels_of(tone(0.2, hue, level))) == pytest.approx(wanted, abs=0.006)
 
 
+@pytest.mark.parametrize("level", [10, 40, 80, 90])
+def test_a_tone_has_as_much_colour_as_a_screen_can_show(level):
+    for hue in range(0, 360, 30):
+        channels = bytes.fromhex(tone(0.4, hue, level)[1:])
+        assert min(channels) < 4 or max(channels) > 251, hue
+
+
 def test_stylesheet():
     css = render_css(build_theme(tokens={"light": {"primary": "#111111"}, "dark": {"primary": "#eeeeee"}}, radius="0"))
     assert css == ":root{--radius:0px;}:root:not(.dark){--primary:#111111;}:root.dark{--primary:#eeeeee;}"
@@ -165,7 +174,7 @@ def test_mistakes_are_reported(options, message):
     ("same", "expected"),
     [
         # Red, green and blue of sRGB, with the contrast that WCAG gives them on white
-        (["#ff0000", "#f00", "rgb(255, 0, 0)", "hsl(0 100% 50%)", "oklch(62.8% 0.2577 29.23)"], 4.0),
+        (["#ff0000", "#f00", "rgb(255, 0, 0)", "hsl(0 100% 50%)", "oklch(0.628 64.4% 29.23)"], 4.0),
         (["#00ff00", "#0F0", "rgb(0 255 0)", "hsl(120deg, 100%, 50%)", "oklch(86.64% 0.2948 142.5)"], 1.37),
         (["#0000ff", "#00f", "hsl(240 100% 50%)", "oklch(45.2% 0.3132 264.05)"], 8.59),
         (["#000", "oklch(0 0 none)"], 21),
