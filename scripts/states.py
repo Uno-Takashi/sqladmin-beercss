@@ -14,10 +14,10 @@ def click(selector: str) -> Callable[[Page], None]:
 
 
 def wrong_password(page: Page) -> None:
-    page.fill("#username", "admin")
-    page.fill("#password", "wrong")
+    page.fill("[name=username]", "admin")
+    page.fill("[name=password]", "wrong")
     page.click("form [type=submit]")
-    page.wait_for_selector(".alert-danger")
+    page.wait_for_selector(".alert-danger, .invalid-feedback")
 
 
 def selection(page: Page) -> None:
