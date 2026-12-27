@@ -61,7 +61,7 @@ def options() -> list[str]:
 
 
 def test_every_option_is_described():
-    described = re.findall(r"^\| `(\w+)` \|", text("options.md"), re.MULTILINE)
+    described = re.findall(r"^\| `(\w+)` \|", text("options.md").partition("\n## ")[0], re.MULTILINE)
     assert described == options()
 
 
@@ -85,3 +85,12 @@ def test_the_contract_is_complete():
     contract = (ROOT / "specs/001-beercss-theme/contracts/public-api.md").read_text(encoding="utf-8")
     assert re.findall(r"^\| `(\w+)` \|", contract, re.MULTILINE) == options()
     assert {*re.findall(r"\b(BeerCss\w+|ThemeError|__version__)\b", contract)} == set(sqladmin_beercss.__all__)
+
+
+def test_every_public_name_is_described():
+    contract = (ROOT / "specs/001-beercss-theme/contracts/public-api.md").read_text(encoding="utf-8")
+    documents = "".join(document.read_text(encoding="utf-8") for document in DOCUMENTS)
+    rows = re.findall(r"^\| (`.+?`) \|", contract.partition("## Templates")[2], re.MULTILINE)
+    names = {re.split(r"[(<]\w+[)>]", name)[0] for row in rows for name in re.findall(r"`(.+?)`", row)}
+    assert len(names) > 10
+    assert [name for name in sorted(names) if name not in documents] == []

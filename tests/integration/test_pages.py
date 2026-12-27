@@ -127,11 +127,12 @@ def test_languages(make_admin):
     assert choices == [("", "en", ""), (" active", "de", 'aria-current="true"'), ("", "ja", "")]
 
 
-def test_a_fixed_colour_scheme_has_no_switch(make_admin, client):
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+def test_a_fixed_colour_scheme_has_no_switch(make_admin, client, scheme):
     assert "data-theme-choice" in client.get("/admin/").text
-    page = TestClient(BeerCssTheme(color_scheme="dark").install(make_admin()).app).get("/admin/").text
+    page = TestClient(BeerCssTheme(color_scheme=scheme).install(make_admin()).app).get("/admin/").text
     assert "data-theme-choice" not in page
-    assert 'data-color-scheme="dark"' in page
+    assert f'data-color-scheme="{scheme}"' in page
 
 
 def test_logo(make_admin):
