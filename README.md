@@ -1,6 +1,8 @@
 # sqladmin-beercss
 
 [![CI](https://github.com/Uno-Takashi/sqladmin-beercss/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Uno-Takashi/sqladmin-beercss/actions/workflows/ci.yml?query=branch%3Amain)
+[![PyPI](https://img.shields.io/pypi/v/sqladmin-beercss)](https://pypi.org/project/sqladmin-beercss/)
+[![Coverage](https://img.shields.io/endpoint?url=https://uno-takashi.github.io/sqladmin-beercss/coverage/badge.json)](https://uno-takashi.github.io/sqladmin-beercss/coverage/)
 
 A theme for [sqladmin](https://github.com/smithyhq/sqladmin), the admin for SQLAlchemy models in FastAPI and Starlette
 applications, in Material Design 3. It is built on [Beer CSS](https://www.beercss.com).
