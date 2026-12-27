@@ -31,7 +31,7 @@ sqladmin has no interface for themes. `BeerCssTheme.install` changes three thing
 | `shell.css` | The top bar, the drawer, the login and the error page | `admin` |
 | `parts.css` | Buttons, cards, tables, menus, dialogs, messages in Material Design | `admin` |
 | `fields.css` | Outlined text fields, checkboxes, switches | `admin` |
-| `vendor/symbols.min.css` | The names of the icons | `theme`, those of Font Awesome none |
+| `vendor/symbols.min.css` | The names of the icons | `theme`, their pictures none |
 | `widgets-compat.css` | Select2, flatpickr, TinyMCE, the JSON editor | none |
 | `sqladmin-widgets.css` | sqladmin's `main.css`, CKEditor 5, TinyMCE 6, Quill, Summernote | none |
 | `widgets.css` | What Material Design changes in them | none |

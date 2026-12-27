@@ -33,6 +33,14 @@ def test_every_linked_file_exists():
             assert (file.parent / address).is_file(), f"{file.name}: {address}"
 
 
+def test_every_icon_that_is_used_is_there():
+    templates = (Path(sqladmin_beercss.__file__).parent / "templates").rglob("*.html")
+    files = [*templates, *(ROOT / "example").glob("*.py"), ROOT / "README.md", ROOT / "docs/options.md"]
+    used = {name for file in files for name in re.findall(r"symbol (symbol-\w+)", file.read_text(encoding="utf-8"))}
+    assert used
+    assert used <= set(re.findall(r"\.(symbol-\w+)\{--symbol:", read("css/vendor/symbols.min.css")))
+
+
 def test_the_names_that_sqladmin_uses_are_free():
     """`.row` is a row of Bootstrap's grid in sqladmin, not one of Beer CSS."""
     css = read("css/vendor/beercss.min.css")
