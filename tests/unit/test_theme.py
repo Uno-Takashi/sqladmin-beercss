@@ -1,7 +1,9 @@
 import re
+from pathlib import Path
 
 import pytest
 
+import sqladmin_beercss
 from sqladmin_beercss.domain._palettes import PALETTES
 from sqladmin_beercss.domain.errors import ThemeError
 from sqladmin_beercss.domain.material import channels_of, colour, luminance, tone
@@ -79,6 +81,17 @@ def test_text_is_readable_whatever_the_colour(accent):
             assert contrast(mode[text], mode[surface]) >= 4.5, (text, surface)
         # The frame of a field
         assert contrast(mode["outline"], mode["surface-container-low"]) >= 3
+
+
+def test_the_colour_of_beer_css_gives_the_scheme_of_beer_css():
+    file = Path(sqladmin_beercss.__file__).parent / "statics/sqladmin_beercss/css/vendor/beercss.min.css"
+    schemes = dict(re.findall(r":root\.(light|dark)\{(--primary:[^}]+)", file.read_text(encoding="utf-8")))
+    theme = build_theme(accent="#6750a4")
+    for tokens, scheme in ((theme.light, schemes["light"]), (theme.dark, schemes["dark"])):
+        original = dict(re.findall(r"--([\w-]+): (#\w{6})", scheme))
+        fixed = {name for name in original if "error" in name} | {"shadow", "scrim"}
+        assert tokens.keys() == original.keys() - fixed
+        assert {name: value for name, value in tokens.items() if contrast(value, original[name]) > 1.1} == {}
 
 
 def test_accent_gives_the_whole_scheme():

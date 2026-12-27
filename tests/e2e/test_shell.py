@@ -183,6 +183,11 @@ def test_password_can_be_shown(watched, server):
 def test_language_can_be_changed(goto):
     page = goto("book/list")
     page.get_by_role("button", name="Language").click()
+    colours = [
+        page.get_by_role("link", name=name, exact=True).evaluate("(link) => getComputedStyle(link).backgroundColor")
+        for name in ("English", "Deutsch", "Français")
+    ]
+    assert colours[0] != colours[1] == colours[2]
     page.get_by_role("link", name="Deutsch").click()
     expect(page.locator("html")).to_have_attribute("lang", "de")
     expect(page.get_by_role("button", name="Farbschema")).to_be_visible()
@@ -190,18 +195,17 @@ def test_language_can_be_changed(goto):
 
 def test_open_categories_are_remembered(goto):
     page = goto()
-    category = page.locator("#sidebar summary", has_text="People")
-    link = page.locator("#sidebar").get_by_role("link", name="Authors")
-    expect(link).to_be_hidden()
-    category.click()
-    # The browser reports the change a moment after it.
-    page.wait_for_function("Object.values(localStorage).some((value) => value.includes('People'))")
+    opened = page.locator("#sidebar details[open] summary")
+    people, settings = (page.locator("#sidebar summary", has_text=name) for name in ("People", "Settings"))
+    expect(opened).to_have_count(0)
+    people.click()
+    settings.click()
     page.reload()
-    expect(link).to_be_visible()
-    category.click()
-    page.wait_for_function("!Object.values(localStorage).some((value) => value.includes('People'))")
+    expect(opened).to_contain_text(["People", "Settings"])
+    expect(page.locator("#sidebar").get_by_role("link", name="Authors")).to_be_visible()
+    people.click()
     page.reload()
-    expect(link).to_be_hidden()
+    expect(opened).to_contain_text(["Settings"])
 
 
 def test_a_category_that_only_its_page_opens_is_not_remembered(goto):
