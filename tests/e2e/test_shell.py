@@ -125,6 +125,18 @@ def test_the_drawer_takes_the_focus(phone):
     expect(page.locator("#sidebar :focus")).to_have_count(1)
 
 
+def test_the_page_behind_the_drawer_is_out_of_reach(phone):
+    """For a screen reader too, which does not need the focus to read."""
+    page, toggle, _ = phone
+    behind = page.locator("#content")
+    toggle.click()
+    behind.focus()
+    expect(behind).not_to_be_focused()
+    page.keyboard.press("Escape")
+    behind.focus()
+    expect(behind).to_be_focused()
+
+
 def test_the_drawer_closes_by_a_click_beside_it(phone):
     page, toggle, link = phone
     page.set_viewport_size({"width": 1280, "height": 800})
