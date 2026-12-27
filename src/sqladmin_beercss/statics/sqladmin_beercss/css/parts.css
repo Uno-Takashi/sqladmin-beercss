@@ -3,7 +3,7 @@
   /* ---- Buttons: filled, tonal, outlined (a plain `.btn`) and text buttons ---- */
   .btn {
     --_text: var(--primary);
-    --_hover: color-mix(in srgb, var(--_text) 10%, var(--_fill));
+    --_hover: color-mix(in srgb, var(--_text) var(--_state, 8%), var(--_fill));
 
     box-sizing: border-box;
     block-size: 2.5rem;
@@ -19,6 +19,10 @@
       --_size: 1.125rem;
     }
   }
+  /* The row under the pointer has a tint already. */
+  tr .btn {
+    --_state: 5%;
+  }
   :is(.btn-primary, .btn-blue, .btn-green) {
     --_fill: var(--primary);
     --_text: var(--on-primary);
@@ -28,6 +32,7 @@
   :is(.btn-secondary, .btn-light, #action-import) {
     --_fill: var(--secondary-container);
     --_text: var(--on-secondary-container);
+    --_hover: color-mix(in srgb, var(--_text) 8%, var(--_fill));
     --_line: transparent;
   }
   .btn-success {
@@ -377,6 +382,9 @@
       cursor: default;
       opacity: 0.7;
     }
+  }
+  .breadcrumb {
+    gap: 0;
   }
   .breadcrumb-item + .breadcrumb-item::before {
     content: "chevron_right" / "";

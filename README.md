@@ -54,7 +54,7 @@ That is all. The colours are options:
 theme = BeerCssTheme(accent="teal", base="slate", radius="0.5rem")
 ```
 
-The 26 colours of Tailwind CSS have names, and every other CSS colour works too.
+The 26 colours of Tailwind CSS have names, and `#0f766e`, `rgb()`, `hsl()` and `oklch()` work too.
 
 ![A form in dark mode](docs/images/form-dark.png)
 

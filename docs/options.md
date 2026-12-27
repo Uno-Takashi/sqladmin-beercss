@@ -14,7 +14,7 @@ theme = BeerCssTheme(
 
 | Option | Meaning |
 |---|---|
-| `accent` | The colour that the scheme is computed from: a name from the list below, or a CSS colour |
+| `accent` | The colour that the scheme is computed from: a name from the list below, `#0f766e`, `rgb()`, `hsl()` or `oklch()` |
 | `base` | The colour that tints backgrounds, text and borders. Without it, the accent does |
 | `radius` | The corners of cards, as a CSS length: `"0"`, `"6px"`, `"0.5rem"`. Those of fields, menus and dialogs follow |
 | `tokens` | Single tokens for `"light"` and `"dark"`. They win over `accent` and `base` |
@@ -29,7 +29,7 @@ The names are those of Tailwind CSS: `red`, `orange`, `amber`, `yellow`, `lime`,
 `sky`, `blue`, `indigo`, `violet`, `purple`, `fuchsia`, `pink`, `rose`, and the greys `slate`, `gray`, `zinc`,
 `neutral`, `stone`, `mauve`, `olive`, `mist` and `taupe`.
 
-An accent can also be `"#0f766e"`, `"rgb(15 118 110)"`, `"hsl(175 77% 26%)"` or `"oklch(51% 0.09 186)"`.
+An accent can also be `"#0f766e"`, `"rgb(15 118 110)"`, `"hsl(175 77% 26%)"` or `"oklch(51% 0.09 186)"`, and so can a base.
 
 The scheme keeps the hue of the accent and changes its lightness, so a button is not exactly the colour that was given. Text
 has a contrast of at least 4.5:1 on its background, and the frame of a field 3:1. For an exact colour, use `tokens`;
@@ -47,7 +47,8 @@ The tokens are the CSS variables of Beer CSS, without the two dashes: `primary`,
 `on-success-container`, `warning`, `on-warning`, `warning-container`, `on-warning-container`, `info`, `on-info`,
 `info-container` and `on-info-container`.
 
-A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on.
+A value is a CSS colour in any notation. In an own stylesheet they are `var(--primary)` and so on. A name that is not in this
+list raises no error.
 
 ## Icons
 

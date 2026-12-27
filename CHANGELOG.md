@@ -24,6 +24,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
   mode. The page behind a dialog of TinyMCE is darker, no longer white
 - The title of a dialog of the JSON editor no longer covers the first line, and its close button can be seen
 - The focus on the button that closes a dialog or a message can be seen
+- The text of a button under the pointer can be read well enough with every accent
+- A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`. The same
+  for an accent such as `oklch(1.2.3 0.2 200)`, and a dark, strong one such as `oklch(0.1 0.4 30)` works
+- The arrow between the parts of the path above a title has the same space at both sides
+- An error about an option says which one it is, such as `tokens['light']['card']: 'blu' is not a CSS colour.`
 - Python 3.15 is supported
 
 ## 0.1.0 (2026-12-26)
