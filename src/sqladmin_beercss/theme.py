@@ -68,7 +68,6 @@ class BeerCssTheme:
             ThemeError: `admin` has a theme already, or does not load the templates of sqladmin.
         """
         names = admin.templates.env.globals
-        # All themes of this family use this name.
         if "theme_config" in names:
             raise ThemeError("This admin has a theme already.")
         installation.add_templates(admin, PACKAGE)
