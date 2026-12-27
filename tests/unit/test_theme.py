@@ -113,6 +113,13 @@ def test_base_sets_the_surfaces_only():
     assert both.light["primary"] == build_theme(accent="red").light["primary"]
 
 
+@pytest.mark.parametrize("base", PALETTES)
+def test_a_base_is_only_a_tint(base):
+    most = colour(PALETTES[base]["600"]).chroma / 6 + 0.002
+    theme = build_theme(base=base)
+    assert not [value for value in (*theme.light.values(), *theme.dark.values()) if colour(value).chroma > most]
+
+
 def test_grey_stays_grey():
     theme = build_theme(accent="#808080")
     assert all(colour(value).chroma < 0.002 for value in theme.light.values())
