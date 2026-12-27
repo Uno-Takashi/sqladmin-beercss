@@ -236,6 +236,12 @@
       rotate: 180deg;
     }
   }
+  /* Forced colours leave out the background of the current entry. */
+  @media (forced-colors: active) {
+    #sidebar a[aria-current="page"] {
+      border-inline-start: 0.25rem solid Highlight;
+    }
+  }
 
   /* ---- Titles ---- */
   .page-header {

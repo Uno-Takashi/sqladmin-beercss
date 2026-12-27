@@ -13,7 +13,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - The menu only remembers the categories that somebody opened, not the one of the open page
 - On a phone, the menu takes the focus when it opens, and it closes by a click on a link
 - A page on paper is as wide as the paper: the menu had left an empty margin. A dark page is printed in the light colours
-- With the contrast themes of Windows, switches, small arrows, the search field and the focus of a field can be seen
+- With the contrast themes of Windows, switches, small arrows, the search field, the focus of a field and the
+  current entry of the menu can be seen
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
   templates of sqladmin is a `ThemeError`
 - The page to edit a record is no longer called "New ..." when a project has a copy of `edit.html`, and an own page of a
