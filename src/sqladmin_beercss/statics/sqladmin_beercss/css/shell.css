@@ -12,7 +12,7 @@
   .skip-link {
     position: fixed;
     inset: 0.5rem auto auto 0.5rem;
-    z-index: 200;
+    z-index: 1030;
     padding: 0.5rem 0.75rem;
     color: var(--on-surface);
     background-color: var(--surface);
@@ -236,8 +236,15 @@
       rotate: 180deg;
     }
   }
-  /* Forced colours leave out the background of the current entry. */
+  /* Forced colours leave out backgrounds and shadows: edges and the current entry. */
   @media (forced-colors: active) {
+    :is(.dropdown-menu, .modal-content, .toast, .select2-dropdown, .flatpickr-calendar) {
+      outline: 1px solid;
+    }
+    /* Beer CSS lets it inherit the outline of the menu. */
+    .dropdown-item:not(:focus-visible) {
+      outline: none;
+    }
     #sidebar a[aria-current="page"] {
       border-inline-start: 0.25rem solid Highlight;
     }

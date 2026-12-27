@@ -14,7 +14,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - On a phone, the menu takes the focus when it opens, and it closes by a click on a link
 - A page on paper is as wide as the paper: the menu had left an empty margin. A dark page is printed in the light colours
 - With the contrast themes of Windows, switches, small arrows, the search field, the focus of a field and the
-  current entry of the menu can be seen
+  current entry of the menu can be seen, and open menus, dialogs and messages have an edge
+- The link to skip the navigation, the first stop of the Tab key, is no longer behind the top bar
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
   templates of sqladmin is a `ThemeError`
 - The page to edit a record is no longer called "New ..." when a project has a copy of `edit.html`, and an own page of a
