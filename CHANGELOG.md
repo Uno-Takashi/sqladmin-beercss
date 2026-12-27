@@ -14,8 +14,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - On a phone, the menu takes the focus when it opens, and it closes by a click on a link and when the
   Tab key goes on to the page
 - A page on paper is as wide as the paper: the menu had left an empty margin. A dark page is printed in the light colours
-- With the contrast themes of Windows, switches, small arrows, the search field, the focus of a field and the
-  current entry of the menu, and the number of the page can be seen, and open menus, dialogs and messages have an edge
+- With the contrast themes of Windows, switches, small arrows, the search field, the focus of a field, the
+  current entry of the menu, the number of the page and what is chosen in a list or a calendar can be seen, and open menus,
+  dialogs and messages have an edge
 - The link to skip the navigation, the first stop of the Tab key, is no longer behind the top bar
 - An own subclass of `Admin` that puts its loader for templates around that of sqladmin has the theme too. An admin without the
   templates of sqladmin is a `ThemeError`
@@ -31,6 +32,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
   second frame
 - The icons of CKEditor have their own size again, so the arrows of its lists are small
 - The focus on the button that closes a dialog or a message can be seen
+- The focus in the search field and in the path of the JSON editor can be seen
+- Buttons of TinyMCE that cannot be used, such as "Undo" in an own toolbar, look disabled
 - The text of a button under the pointer can be read well enough with every accent
 - In own pages, a `badge` with `bg-success`, `bg-danger` or one of the `text-bg-*` classes has the colour of its name
 - A title that is too long ends with dots, and the buttons below a form are no longer wider than a small phone
