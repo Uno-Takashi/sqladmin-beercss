@@ -157,6 +157,19 @@ def test_the_current_entry_of_the_menu_can_be_seen_in_forced_colours(forced):
     assert page.screenshot(clip=edge) != current
 
 
+def test_the_number_of_the_page_can_be_seen_in_forced_colours(forced):
+    page = forced("book/list")
+    colours = """(link) => {
+        const filled = document.createElement('i');
+        filled.style = 'color: HighlightText; background: Highlight; forced-color-adjust: none';
+        const colours = (element) => [getComputedStyle(element).color, getComputedStyle(element).backgroundColor];
+        link.before(filled);
+        return [colours(link), colours(filled)];
+    }"""
+    current, filled = page.locator(".page-item.active > .page-link").evaluate(colours)
+    assert current == filled
+
+
 def test_only_the_entry_with_the_focus_has_a_line_in_forced_colours(forced):
     page = forced("book/list")
     page.locator(".dropdown-toggle").first.click()
