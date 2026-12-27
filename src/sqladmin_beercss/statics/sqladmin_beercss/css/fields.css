@@ -40,6 +40,10 @@
     &:dir(rtl) {
       background-position-x: left 0.75rem;
     }
+    /* These leave out the arrow. The browser draws its own. */
+    @media (forced-colors: active) {
+      appearance: auto;
+    }
   }
   :is(.form-control, .form-select):not([multiple]) option {
     background-color: var(--surface-container);
