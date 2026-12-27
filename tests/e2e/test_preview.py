@@ -24,9 +24,12 @@ def books(watched, preview):
 
 def test_pages_and_language(books):
     expect(books.locator("tbody tr")).to_have_count(10)
+    books.get_by_role("link", name="2", exact=True).click()
+    expect(books.locator("tbody tr").first).to_contain_text("A Wizard of Earthsea")
+    page = books.url.rpartition("/en/")[2]
     books.get_by_role("button", name="Language").click()
     books.get_by_role("link", name="Deutsch").click()
-    expect(books).to_have_url(re.compile("/de/admin/book/list/index.html$"))
+    expect(books).to_have_url(re.compile(f"/de/{re.escape(page)}$"))
     expect(books.get_by_role("button", name="Farbschema")).to_be_visible()
 
 
@@ -44,8 +47,12 @@ def test_relations_answer(books):
     expect(books.locator(".select2-results__option")).to_have_text(["Octavia E. Butler"])
 
 
-def test_what_needs_a_server(books):
-    status = books.locator(".preview-bar [role=status]")
+@pytest.fixture
+def status(books):
+    return books.locator(".preview-bar [role=status]")
+
+
+def test_searching_and_saving_need_a_server(books, status):
     expect(status).to_be_empty()
     books.get_by_role("button", name="Search").click()
     expect(status).to_contain_text(MISSING)
@@ -54,6 +61,29 @@ def test_what_needs_a_server(books):
     books.fill("#title", "Kindred")
     books.get_by_role("button", name="Save", exact=True).click()
     expect(status).to_contain_text(MISSING)
+
+
+def test_forms_need_a_server(books, status):
+    books.goto(books.url.replace("/list/", "/edit/1/"))
+    books.get_by_role("button", name="Save", exact=True).click()
+    expect(status).to_contain_text(MISSING)
+
+
+def test_deleting_needs_a_server(books, status):
+    books.locator("tbody tr").first.get_by_label("Delete").click()
+    books.locator("#modal-delete-button").click()
+    expect(status).to_contain_text(MISSING)
+
+
+@pytest.mark.parametrize("action", ["Archive", "Publish"])
+def test_actions_need_a_server(books, status, action):
+    books.locator("tbody .select-box").first.check()
+    books.get_by_role("button", name="Actions").click()
+    books.locator(".dropdown-menu.show").get_by_text(action).click()
+    if action == "Publish":
+        books.locator(".modal.show").get_by_text("Yes").click()
+    expect(status).to_contain_text(MISSING)
+    expect(books).to_have_url(re.compile(r"/list/index\.html#?$"))
 
 
 def test_sign_out_and_in(books):
