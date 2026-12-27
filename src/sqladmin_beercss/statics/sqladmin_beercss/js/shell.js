@@ -38,6 +38,10 @@
     requestAnimationFrame(() => root.setAttribute('data-ready', ''));
     narrow.addEventListener('change', reset);
     toggle.addEventListener('click', () => {
+      if (narrow.matches && isOpen()) {
+        closeDrawer();
+        return;
+      }
       if (narrow.matches) {
         root.dataset.drawer = '';
         update();
