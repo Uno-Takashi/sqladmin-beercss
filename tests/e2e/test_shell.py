@@ -249,3 +249,9 @@ def test_the_top_bar_covers_no_field_to_which_the_page_scrolls(goto):
     bar = page.locator("header:has([data-sidebar-toggle])").bounding_box()
     label = page.locator("label[for=title]").bounding_box()
     assert 0 < bar["y"] + bar["height"] <= label["y"] < 400
+
+
+def test_the_path_above_a_title_has_no_holes(goto):
+    page = goto("book/details/1")
+    first, second = (page.locator(".breadcrumb-item").nth(number).bounding_box() for number in (0, 1))
+    assert second["x"] - (first["x"] + first["width"]) < 1
