@@ -61,8 +61,9 @@ def server():
 
 def is_problem(message: ConsoleMessage) -> bool:
     # Pages may answer with an error on purpose, such as a form with mistakes. The font is one that the stylesheet of
-    # sqladmin names and its package does not have; Safari reports that for pages that are opened as files.
-    known = r"Failed to load resource|fa-v4compatibility\.woff2"
+    # sqladmin names and its package does not have; Safari reports that for pages that are opened as files. The status
+    # is what Firefox says of a font when the page was left before it had loaded; a missing one has another.
+    known = r"Failed to load resource|fa-v4compatibility\.woff2|status=2152398850"
     return message.type == "error" and not re.search(known, message.text)
 
 
