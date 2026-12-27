@@ -12,7 +12,6 @@ from datetime import date, datetime
 
 import gallery
 import people
-import uvicorn
 from database import Base, engine
 from sqladmin import Admin, BaseView, Flash, ModelView, Secret, action, expose
 from sqladmin.contrib.rbac import DBAuthorizationBackend
@@ -259,4 +258,6 @@ def build_app(theme: BeerCssTheme | None = None, *, themed: bool = True, **optio
 
 
 if __name__ == "__main__":
+    import uvicorn
+
     uvicorn.run(build_app(), host="0.0.0.0", port=int(os.environ.get("PORT", "8000")))

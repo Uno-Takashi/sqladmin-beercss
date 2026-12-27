@@ -4,7 +4,7 @@
 
 ## Technical Context
 
-Python 3.10 to 3.14; sqladmin 0.34; Beer CSS 5 with the font Material Symbols, built with esbuild. Tests with pytest and
+Python 3.10 to 3.15; sqladmin 0.34; Beer CSS 5 with the font Material Symbols, built with esbuild. Tests with pytest and
 requests against the example; Playwright and axe in Chromium, Firefox and WebKit.
 
 ## Decisions
