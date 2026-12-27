@@ -93,7 +93,7 @@ work too, such as `var(--tblr-primary)` or `var(--tblr-border-color)`. They are 
 The class names of Tabler and Bootstrap that sqladmin itself uses have a style, such as `card`, `btn`, `badge`, `row` and
 `d-flex`. Others do not: the stylesheet of Tabler is not loaded.
 
-Buttons and fields without a class look as the browser draws them. The components of Beer CSS that are written with
+Fields without a class look as the browser draws them, and buttons as Beer CSS does. The components of Beer CSS that are written with
 classes and elements of their own, such as `<article class="round">`, can be used in own pages.
 
 A file of the theme is replaced by one with the same path in the folder of `static_files_kwargs`:

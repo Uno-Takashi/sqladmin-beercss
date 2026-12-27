@@ -435,4 +435,16 @@
     color: var(--on-secondary-container);
     background-color: var(--secondary-container);
   }
+  .badge:is(.bg-success, .text-bg-success) {
+    color: var(--on-success-container);
+    background-color: var(--success-container);
+  }
+  .badge.text-bg-warning {
+    color: var(--on-warning-container);
+    background-color: var(--warning-container);
+  }
+  .badge:is(.bg-danger, .text-bg-danger) {
+    color: var(--on-error-container);
+    background-color: var(--error-container);
+  }
 }

@@ -32,6 +32,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - The icons of CKEditor have their own size again, so the arrows of its lists are small
 - The focus on the button that closes a dialog or a message can be seen
 - The text of a button under the pointer can be read well enough with every accent
+- In own pages, a `badge` with `bg-success`, `bg-danger` or one of the `text-bg-*` classes has the colour of its name
+- A title that is too long ends with dots, and the buttons below a form are no longer wider than a small phone
 - A wrong number in a colour, a word that is no colour, `None` and other wrong types in `tokens` raise a `ThemeError`. The same
   for an accent such as `oklch(1.2.3 0.2 200)`, and a dark, strong one such as `oklch(0.1 0.4 30)` works
 - The arrow between the parts of the path above a title has the same space at both sides
