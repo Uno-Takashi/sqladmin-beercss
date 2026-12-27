@@ -1,5 +1,5 @@
-/* Tokens. First those that Beer CSS does not have, from django-beercss-admin; then Tabler's names for the tokens of this
-   theme, the only thing that the `*-compat.css` files and the stylesheets of sqladmin read. */
+/* Tokens. First those that Beer CSS does not have; then Tabler's names for the tokens of this theme, the only thing that
+   the `*-compat.css` files and the stylesheets of sqladmin read. */
 @layer theme {
   :root {
     color-scheme: light dark;
@@ -71,39 +71,6 @@
     --tblr-table-hover-bg: var(--hover);
     --tblr-table-hover-color: var(--on-surface);
   }
-}
-
-/* Scripts read these with `getPropertyValue`. A registered colour comes back as `rgb()`, any other token as the
-   text `light-dark(...)`, which ApexCharts cannot read. */
-@property --tblr-primary {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --tblr-secondary {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --tblr-success {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --tblr-warning {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --tblr-danger {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
-}
-@property --tblr-info {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: transparent;
 }
 
 /* Where Beer CSS's rules for plain elements meet sqladmin's markup */
