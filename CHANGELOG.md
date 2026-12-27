@@ -11,8 +11,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/), the versions
 - A page to which one goes back has the colour scheme and the menu that were chosen since. The buttons for the colour scheme also
   follow a choice in another window
 - The menu only remembers the categories that somebody opened, not the one of the open page
-- On a phone, the menu takes the focus when it opens, and it closes by a click on a link, by its own button and when the
-  Tab key goes on to the page
+- On a phone, the menu takes the focus when it opens, and it closes by a click on a link, by a click beside it and when
+  the Tab key goes on to the page
 - A page on paper is as wide as the paper: the menu had left an empty margin. A dark page is printed in the light colours
 - With the contrast themes of Windows, switches, small arrows, the search field, the focus of a field, the
   current entry of the menu, the number of the page and what is chosen in a list or a calendar can be seen, and open menus,
